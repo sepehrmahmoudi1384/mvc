@@ -4,20 +4,20 @@ namespace System\Traits;
 
 trait View
 {
-    protected function view($dir, $vars = null)
+    protected function view(string $view, $vars = null)
     {
-        $dir = str_replace('.', '/', $dir);
+        $view = str_replace('.', '/', $view);
         
         if($vars !== null){
             extract($vars);
         }
 
-        $path = 'application/view/' . $dir . '.php';
+        $path = 'application/view/' . $view . '.php';
 
         if(file_exists($path)){
             require_once $path;
         } else {
-            echo 'This view `' . $dir . '` not exists';
+            echo 'This view `' . $view . '` not exists';
         }
     }   
 }
