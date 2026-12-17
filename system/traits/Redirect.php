@@ -6,17 +6,18 @@ trait Redirect
 {
     protected function redirect(string $url)
     {
-        $protocol = strtolower($_SERVER['SERVER_PROTOCOL']) . '://';
+        $protocol = stripos($_SERVER['SERVER_PROTOCOL'], 'https') === 0 
+            ? 'https://'
+            : 'http://';
+
         header('Location: ' . $protocol . $_SERVER['HTTP_HOST'] . '/mvc/' . $url);
         exit;
     }
 
     protected function back()
     {
-        $http_referer = $_SERVER['HTTP_REFERER'];
-        
-        if (!empty($http_referer)) {
-            header('Location: ' . $http_referer);
+        if (!empty($_SERVER['HTTP_REFERER'])) {
+            header('Location: ' . $_SERVER['HTTP_REFERER']);
             exit;
         } else {
             echo 'Route not found';

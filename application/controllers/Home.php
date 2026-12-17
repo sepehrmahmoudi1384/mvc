@@ -12,6 +12,6 @@ class Home extends Controller
 
     public function show($id)
     {
-        echo 'id: ' . $id;
+        $this->back();
     }
 }
