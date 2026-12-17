@@ -6,12 +6,13 @@ class Home extends Controller
 {
     public function index()
     {
-        $productName = 'PC';
-        $this->view("app.index", compact('productName'));
     }
 
-    public function show($id)
+    public function show($articleId)
     {
-        $this->back();
+    }
+
+    public function category($categoryId)
+    {
     }
 }

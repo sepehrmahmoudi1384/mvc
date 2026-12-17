@@ -2,23 +2,23 @@
 
 namespace System\Traits;
 
+use Exception;
+
 trait View
 {
     protected function view(string $view, $vars = null)
     {
         $view = str_replace('.', '/', $view);
-
-        if ($vars !== null) {
-            extract($vars);
-        }
-
         $path = 'application/view/' . $view . '.php';
 
-        if (file_exists($path)) {
-            require_once $path;
-        } else {
-            echo 'This view `' . $view . '` not exists';
+        if (!file_exists($path)) {
+            return 'This view `' . $view . '` not exists';
         }
+
+        if ($vars !== null)
+            extract($vars);
+
+        include $path;
     }
 
     protected function asset(string $url)
@@ -39,17 +39,15 @@ trait View
     protected function include(string $view, $vars = null)
     {
         $view = str_replace('.', '/', $view);
-
-        if ($vars !== null) {
-            extract($vars);
-        }
-
         $path = 'application/view/' . $view . '.php';
 
-        if (file_exists($path)) {
-            require_once $path;
-        } else {
-            echo 'This view `' . $view . '` not exists';
+        if (!file_exists($path)) {
+            return 'This view `' . $view . '` not exists';
         }
+        
+        if ($vars !== null)
+            extract($vars);
+
+        include $path;
     }
 }
