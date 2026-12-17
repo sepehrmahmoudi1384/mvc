@@ -1,5 +1,5 @@
 <?php
-    
+    $this->include('app.layouts.header')
 ?>
 
 <section class="container my-5">
@@ -39,5 +39,5 @@
 </section>
 
 <?php
-
+    $this->include('app.layouts.footer')
 ?>

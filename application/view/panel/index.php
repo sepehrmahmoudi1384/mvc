@@ -1,7 +1,6 @@
 <?php
-
+$this->include('panel.layouts.header');
 ?>
-
 
 <section style="min-height: 80vh;" class="d-flex justify-content-center align-items-center">
     <section>
@@ -22,5 +21,5 @@
 
 
 <?php
-
+$this->include('panel.layouts.footer');
 ?>
