@@ -2,7 +2,7 @@
 
 namespace Application\Controllers;
 
-class Panel extends Controller
+class PanelController extends Controller
 {
     public function index()
     {

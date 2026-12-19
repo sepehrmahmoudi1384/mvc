@@ -17,7 +17,7 @@ class Routing
     public function run()
     {
         // Controller file path
-        $path = 'application/controllers/' . ucfirst($this->current_route[0]) . '.php';
+        $path = 'application/controllers/' . ucfirst($this->current_route[0]) . 'Controller.php';
 
         if (!file_exists($path)) {
             echo '404 - File not exist';
@@ -32,7 +32,7 @@ class Routing
         }
  
         // full-qualified class name
-        $class = "Application\\Controllers\\" . $this->current_route[0];
+        $class = "Application\\Controllers\\" . ucfirst($this->current_route[0]) . 'Controller';
         $object = new $class(); 
         
         if(method_exists($object, $method)){

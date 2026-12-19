@@ -2,7 +2,7 @@
 
 namespace Application\Controllers;
 
-class Category extends Controller
+class CategoryController extends Controller
 {
     public function index()
     {

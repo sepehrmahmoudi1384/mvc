@@ -2,7 +2,7 @@
 
 namespace Application\Controllers;
 
-class Home extends Controller
+class HomeController extends Controller
 {
     public function index()
     {
