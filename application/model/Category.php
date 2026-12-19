@@ -6,7 +6,7 @@ class Category extends Model
 {
     public function all()
     {
-        $query = "SELECT * FROM `articles`";
+        $query = "SELECT * FROM `categories`";
         $categories = $this->query($query)->fetchAll();
         $this->closeConnection();
         return $categories;
@@ -14,15 +14,38 @@ class Category extends Model
 
     public function articles(int $cat_id)
     {
-        $query = "SELECT * FROM `categories` WHERE cat_id=?";
-        $categories = $this->query($query, [$cat_id])->fetch();
+        $query = "SELECT * FROM `articles` WHERE cat_id=?";
+        $categories = $this->query($query, array($cat_id))->fetchAll();
         $this->closeConnection();
         return $categories;
     }
 
-    public function find($id) {}
+    public function find(int $id)
+    {
+        $query = "SELECT * FROM `categories` WHERE id=?";
+        $categories = $this->query($query, [$id])->fetch();
+        $this->closeConnection();
+        return $categories;
+    }
 
-    public function insert($id, $values) {}
+    public function insert(array $values)
+    {
+        $query = "INSERT INTO categories (name, description, created_at) VALUES (?,?,NOW())";
+        $this->execute($query, $values);
+        $this->closeConnection();
+    }
 
-    public function delete($id) {}
+    public function update(int $id, array $values)
+    {
+        $query = "UPDATE categories SET name=?, description=?, updated_at=NOW()";
+        $this->execute($query, [...$values, $id]);
+        $this->closeConnection();
+    }
+
+    public function delete(int $id)
+    {
+        $query = "DELETE FROM categories WHERE id=?";
+        $this->execute($query, [$id]);
+        $this->closeConnection();
+    }
 }

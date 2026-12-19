@@ -25,7 +25,7 @@ class Article extends Model
         return $article;
     }
 
-    public function insert(int $id, array $values)
+    public function insert(array $values)
     {
         $query = "INSERT INTO articles (title, cat_id, body, created_at) 
             VALUES (?,?,?,NOW())";
