@@ -20,13 +20,33 @@ class ArticleController extends Controller
         return $this->view("panel.article.create", compact('categories'));
     }
 
-    public function store() {}
+    public function store() {
+        $articleModel = new Article();
+        $articleModel->insert($_POST);
+        return $this->redirect('article');
+    }
 
     public function show($id) {}
 
-    public function edit($id) {}
+    public function edit($id) {
+        $articleModel = new Article();
+        $categoryModel = new Category();
 
-    public function update($id) {}
+        $categories = $categoryModel->all();
+        $article = $articleModel->find($id);
 
-    public function destroy($id) {}
+        return $this->view("panel.article.create", compact('categories', 'article'));
+    }
+
+    public function update($id) {
+        $articleModel = new Article();
+        $articleModel->update($id, $_POST);
+        return $this->redirect('article');
+    }
+
+    public function destroy($id) {
+        $articleModel = new Article();
+        $articleModel->delete($id);
+        return $this->back();
+    }
 }

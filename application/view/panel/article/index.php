@@ -4,7 +4,7 @@ $this->include('panel.layouts.header');
 
 <section class="mb-2 d-flex justify-content-between align-items-center">
     <h2 class="h4">Articles</h2>
-    <a href="create.html" class="btn btn-sm btn-success">Create</a>
+    <a href="<?= $this->url('article/create') ?>" class="btn btn-sm btn-success">Create</a>
 </section>
 
 <section class="table-responsive">
@@ -19,26 +19,18 @@ $this->include('panel.layouts.header');
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>1</td>
-                <td>Sport vs Smoke</td>
-                <td>1</td>
-                <td>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</td>
-                <td>
-                    <a href="edit.html" class="btn btn-info btn-sm">Edit</a>
-                    <a href="#" class="btn btn-danger btn-sm">Delete</a>
-                </td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>global warming</td>
-                <td>2</td>
-                <td>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</td>
-                <td>
-                    <a href="edit.html" class="btn btn-info btn-sm">Edit</a>
-                    <a href="#" class="btn btn-danger btn-sm">Delete</a>
-                </td>
-            </tr>
+            <?php foreach ($articles as $article): ?>
+                <tr>
+                    <td><?= $article['id'] ?></td>
+                    <td><?= substr($article['title'], 0, 30) ?>...</td>
+                    <td><?= $article['cat_id'] ?></td>
+                    <td><?= substr($article['body'], 0, 50) ?>...</td>
+                    <td>
+                        <a href="<?= $this->url('article/edit/' . $article['id']) ?>" class="btn btn-info btn-sm">Edit</a>
+                        <a href="<?= $this->url('article/destory/' . $article['id']) ?>" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            <?php endforeach ?>
         </tbody>
     </table>
 </section>
