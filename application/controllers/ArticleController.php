@@ -35,7 +35,7 @@ class ArticleController extends Controller
         $categories = $categoryModel->all();
         $article = $articleModel->find($id);
 
-        return $this->view("panel.article.create", compact('categories', 'article'));
+        return $this->view("panel.article.edit", compact('categories', 'article'));
     }
 
     public function update($id) {

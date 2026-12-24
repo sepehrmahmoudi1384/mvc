@@ -31,14 +31,14 @@ class Category extends Model
     public function insert(array $values)
     {
         $query = "INSERT INTO categories (name, description, created_at) VALUES (?,?,NOW())";
-        $this->execute($query, $values);
+        $this->execute($query, array_values($_POST));
         $this->closeConnection();
     }
 
     public function update(int $id, array $values)
     {
-        $query = "UPDATE categories SET name=?, description=?, updated_at=NOW()";
-        $this->execute($query, [...$values, $id]);
+        $query = "UPDATE categories SET name=?, description=? WHERE id=?";
+        $this->execute($query, array_merge(array_values($values), [$id]));
         $this->closeConnection();
     }
 
