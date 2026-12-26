@@ -1,5 +1,5 @@
 <?php
-    $this->include('app.layouts.header')
+    $this->include('app.layouts.header', compact('categories'))
 ?>
 
 <section class="container my-5">
