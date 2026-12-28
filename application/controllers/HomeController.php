@@ -25,11 +25,7 @@ class HomeController extends Controller
         $articleModel = new Article();
         $article = $articleModel->find($articleId);
 
-        // duplicate model creation, because $category will be null after invoke all() method!
-        $categoryModel = new Category();
-        $category = $categoryModel->find($article['cat_id']);
-
-        return $this->view("app.show", compact('categories', 'category', 'article'));
+        return $this->view("app.show", compact('categories', 'article'));
     }
 
     public function category($categoryId)
