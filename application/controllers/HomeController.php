@@ -17,7 +17,7 @@ class HomeController extends Controller
     }
 
     public function show($articleId)
-    {
+    {   
         // for header section
         $categoryModel = new Category();
         $categories = $categoryModel->all();
@@ -29,7 +29,7 @@ class HomeController extends Controller
         $categoryModel = new Category();
         $category = $categoryModel->find($article['cat_id']);
 
-        return $this->view("app.category", compact('categories', 'category', 'article'));
+        return $this->view("app.show", compact('categories', 'category', 'article'));
     }
 
     public function category($categoryId)
